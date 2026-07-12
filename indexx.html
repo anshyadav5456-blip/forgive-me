@@ -1,0 +1,357 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forgive Me ❤️ | Premium Letter Generator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <style>
+        :root {
+            --primary: #ff4d6d;
+            --secondary: #c9184a;
+            --glass: rgba(255, 255, 255, 0.15);
+            --glass-border: rgba(255, 255, 255, 0.3);
+            --text: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(45deg, #0f0c29, #302b63, #24243e);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating Hearts Animation */
+        .heart {
+            position: fixed;
+            color: rgba(255, 77, 109, 0.3);
+            font-size: 20px;
+            pointer-events: none;
+            z-index: -1;
+            animation: float 6s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            transform: translateY(0);
+            transition: all 0.5s ease;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #ffb3c1;
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 15px rgba(255, 77, 109, 0.5);
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            color: #ffb3c1;
+            font-size: 0.85rem;
+            margin-bottom: 5px;
+            margin-left: 5px;
+            font-weight: 600;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            color: white;
+            outline: none;
+            transition: 0.3s;
+            font-size: 0.95rem;
+        }
+
+        input:focus, textarea:focus {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: var(--primary);
+            box-shadow: 0 0 10px rgba(255, 77, 109, 0.3);
+        }
+
+        textarea {
+            height: 80px;
+            resize: none;
+        }
+
+        .btn-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 12px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .btn-generate {
+            grid-column: span 2;
+            background: linear-gradient(45deg, #ff4d6d, #ff758f);
+            color: white;
+            font-size: 1.1rem;
+        }
+
+        .btn-generate:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+        }
+
+        .btn-copy { background: #4a4e69; color: white; }
+        .btn-wa { background: #25d366; color: white; }
+        .btn-reset { background: rgba(255, 255, 255, 0.1); color: white; grid-column: span 2; }
+
+        #resultArea {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            border-left: 4px solid var(--primary);
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .letter-content {
+            color: #eee;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            font-style: italic;
+        }
+
+        .premium-badge {
+            text-align: center;
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 20px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Success Toast */
+        #toast {
+            position: fixed;
+            bottom: 20px;
+            background: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            display: none;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { bottom: -50px; }
+            to { bottom: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainCard">
+        <h1>Forgive Me ❤️</h1>
+        
+        <div id="inputForm">
+            <div class="input-group">
+                <label>Your Name</label>
+                <input type="text" id="yourName" placeholder="Enter your name">
+            </div>
+            
+            <div class="input-group">
+                <label>Partner's Name</label>
+                <input type="text" id="partnerName" placeholder="Their name">
+            </div>
+
+            <div class="input-group">
+                <label>Reason for Apology</label>
+                <input type="text" id="reason" placeholder="e.g. being rude, forgetting anniversary">
+            </div>
+
+            <div class="input-group">
+                <label>What happened? (Details)</label>
+                <textarea id="details" placeholder="Briefly describe the situation..."></textarea>
+            </div>
+
+            <div class="input-group">
+                <label>Your Promise for the Future</label>
+                <input type="text" id="promise" placeholder="e.g. I will listen more carefully">
+            </div>
+
+            <div class="btn-container">
+                <button class="btn-generate" onclick="generateLetter()">
+                    <i class="fas fa-magic"></i> Generate Magic Letter
+                </button>
+            </div>
+        </div>
+
+        <div id="resultArea">
+            <div class="letter-content" id="letterText"></div>
+            <div class="btn-container">
+                <button class="btn-copy" onclick="copyLetter()">
+                    <i class="fas fa-copy"></i> Copy
+                </button>
+                <button class="btn-wa" onclick="shareWhatsApp()">
+                    <i class="fab fa-whatsapp"></i> WhatsApp
+                </button>
+                <button class="btn-reset" onclick="resetForm()">
+                    <i class="fas fa-redo"></i> Write Another
+                </button>
+            </div>
+        </div>
+
+        <div class="premium-badge">AI Powered Emotional Engine</div>
+    </div>
+
+    <div id="toast">Copied to clipboard!</div>
+
+    <script>
+        // Create Floating Hearts
+        function createHeart() {
+            const heart = document.createElement('i');
+            heart.classList.add('fas', 'fa-heart', 'heart');
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 6000);
+        }
+        setInterval(createHeart, 500);
+
+        const intros = [
+            "Meri pyari bacchuuu  [Partner],",
+            "Meri pasandida shaks, [Partner],",
+            "Hey [Partner], Me soch rha tha ki...",
+            "To the love of my life, [Partner],"
+        ];
+
+        const bridge = [
+            "Yrr ab ye banani padi with little bit efforts m nhi jaanta ki aap abhi gussa ho ya nhi per hann yrr me sach me nhi chhorna chahta aapko plsss naa maan jaao meri bacchii pyari sii [Reason].",
+            "Mai bhi pareshan hu yrr faaltu me aapko bhaat waali baat sunkar pareshani hui par mene 2 3 jagah pucha isse koi dikkat nhi aane wali h to please meri bacchu koii dikkat nhi aane wali h [Reason].",
+            "Mene yrr bhaut socha jaisa tumne kha and jo m krna chaha rha tha per finally verdict pe pahucha ki jo mene kha hai whi krunga becuzz aap bhaut pyari ho and ofcourse mera lucky charm and bhaut pyar krta hu aapse so nhi chhor sakta fer chahe koi bhi situations ho mene ek baar soch lia shadi krne ka to krni h bss aapse hi please gunjan baccha... [Reason] . "
+        ];
+
+        const reflection = [
+            "Thinking back to when [Details], mujhe pta chala ki yrr kitna time ho gya laghbag 1 saal yaani approx 300+ days and I realize how much I let you down. dekho yrr ab bhaat bharna paas me shadi hona kisi cheej se dikkat nhi h , so dont worry mera baccha .",
+            "Jab [Details] hua, shyd ek acche partner ki trah reassurance nhi de paya but I promise maybe solution to nhi per haa situation me saath jarur dunga .",
+            "Jab beete hue pal saath me bhale hi insta pe hue ho [Details], thoda bura feel hota h kbhi kbhi jab sochta hu ki sab kuch accha chalte hue ye sab tum bhi pareshan hoti ho. I feel truly terrible for making you feel this way."
+        ];
+
+        const commitment = [
+            "Please know that I am committed to doing better. [Promise]. You are my priority.",
+            " I promise, [Promise].",
+            "tum hamesha meri first priority rhogi & I promise that [Promise] ."
+        ];
+
+        const closures = [
+            "I love you more than like words me nhi bta sakta. Please maan jaao yrr.\n\nForever yours,\n[Me]",
+            "pure dil se maafi maangta hu and a thousand apologies,\n\n[Me]",
+            "I'm waiting to make it up to you.\n\nLove,\n[Me]"
+        ];
+
+        function generateLetter() {
+            const me = document.getElementById('yourName').value || "Someone who loves you";
+            const partner = document.getElementById('partnerName').value || "Love";
+            const reason = document.getElementById('reason').value || "my mistakes";
+            const details = document.getElementById('details').value || "things went wrong";
+            const promise = document.getElementById('promise').value || "I will be better";
+
+            if(!document.getElementById('yourName').value || !document.getElementById('partnerName').value) {
+                alert("Please at least fill in the names to make it personal! ❤️");
+                return;
+            }
+
+            const getRand = (arr) => arr[Math.floor(Math.random() * arr.length)];
+
+            let letter = `${getRand(intros)}\n\n`;
+            letter += `${getRand(bridge)}\n\n`;
+            letter += `${getRand(reflection)}\n\n`;
+            letter += `${getRand(commitment)}\n\n`;
+            letter += `${getRand(closures)}`;
+
+            // Replace Placeholders
+            letter = letter.replace(/\[Partner\]/g, partner);
+            letter = letter.replace(/\[Me\]/g, me);
+            letter = letter.replace(/\[Reason\]/g, reason);
+            letter = letter.replace(/\[Details\]/g, details);
+            letter = letter.replace(/\[Promise\]/g, promise);
+
+            document.getElementById('letterText').innerText = letter;
+            document.getElementById('inputForm').style.display = 'none';
+            document.getElementById('resultArea').style.display = 'block';
+        }
+
+        function copyLetter() {
+            const text = document.getElementById('letterText').innerText;
+            navigator.clipboard.writeText(text);
+            const toast = document.getElementById('toast');
+            toast.style.display = 'block';
+            setTimeout(() => { toast.style.display = 'none'; }, 2000);
+        }
+
+        function shareWhatsApp() {
+            const text = document.getElementById('letterText').innerText;
+            window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+        }
+
+        function resetForm() {
+            document.getElementById('inputForm').style.display = 'block';
+            document.getElementById('resultArea').style.display = 'none';
+            document.querySelectorAll('input, textarea').forEach(el => el.value = '');
+        }
+    </script>
+</body>
+</html>
